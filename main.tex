@@ -1,0 +1,78 @@
+\documentclass[12pt]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage{url}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{titlesec}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1ex}
+\renewcommand{\baselinestretch}{1.0}
+
+% Título sin número y sin sangría
+\titleformat{\section}[block]{\bfseries}{\thesection.}{1em}{}
+
+\begin{document}
+
+\begin{center}
+\textbf{\MakeUppercase{ELECCIÓN DE LA ARQUITECTURA SEGÚN EL TIPO DE APLICACIÓN}}\\[1ex]
+\textit{C. A. Melgar Ordoñez}\\
+\textit{7690-21-8342 Universidad Mariano Gálvez de Guatemala}\\
+\textit{Seminario de Tecnologías de Información}\\
+\textit{cmelgaro@miumg.edu.gt}\\
+\url{https://github.com/Alejmm/Foro2}\\
+\end{center}
+
+\vspace{1em}
+
+\section*{Resumen}
+
+La elección de la arquitectura adecuada para una aplicación es una decisión crítica a definir, que puede determinar su éxito o fracaso a largo plazo. Este artículo tiene como objetivo analizar los principales tipos de arquitectura de software —monolítica, de microservicios, cliente-servidor y serverless— y establecer criterios prácticos para seleccionar en función del tipo de aplicación a desarrollar. A través de una revisión comparativa y técnica, se identifican factores como el nivel de escalabilidad requerido, la complejidad funcional, la velocidad de desarrollo, la mantenibilidad, y el entorno de despliegue. Cada tipo de arquitectura se analiza desde sus fortalezas, limitaciones y casos de uso recomendados. Obteniendo un resultado que se ofrece una guía que permite a desarrolladores y arquitectos de software tomar decisiones informadas que optimicen tanto el rendimiento como la experiencia del usuario final. Se concluye que no existe una arquitectura única aplicable a todos los escenarios, por lo que la elección debe estar basada en un análisis objetivo del contexto, los requisitos del proyecto y los recursos disponibles tomando en cuenta factores tecnológicos, económicos, tiempo de desarrollo, etc. Enfocándonos en referencias técnicas actualizadas para promover una guía u herramienta útil para la comunidad académica y profesional.
+
+\textbf{Palabras clave:} Arquitectura de software, aplicaciones web, microservicios, arquitectura monolítica.
+
+\section*{Desarrollo del tema}
+
+La arquitectura de una aplicación define cómo se estructuran sus componentes internos y cómo estos interactúan entre sí. Esta decisión es fundamental, ya que impacta directamente en la escalabilidad, mantenibilidad, rendimiento y facilidad de despliegue del sistema. Al elegir correctamente la arquitectura según el tipo de aplicación no solo optimiza los recursos técnicos y humanos, sino que también previene futuros problemas de rendimiento o reestructuración costosa.
+
+Una de las arquitecturas más conocidas y tradicionales es la arquitectura monolítica. En este modelo, toda la lógica del negocio, la interfaz de usuario y el acceso a datos están integrados en un único sistema desplegable. Es ideal para aplicaciones pequeñas o medianas, con funcionalidades bien definidas y bajo nivel de complejidad. Su mayor ventaja radica en la simplicidad de desarrollo y despliegue inicial. Sin embargo, a medida que el sistema crece, puede volverse difícil de escalar, mantener o actualizar sin afectar a todo el conjunto.
+
+Por otro lado, la arquitectura de microservicios ha ganado gran popularidad en los últimos años, especialmente en aplicaciones empresariales y servicios distribuidos. Este modelo propone dividir la aplicación en servicios independientes que se comunican entre sí a través de interfaces bien definidas, como API REST o mensajería asincrónica. Esto permite que cada servicio sea desarrollado, desplegado y escalado de manera independiente, lo que favorece la agilidad y resiliencia del sistema. No obstante, introduce una complejidad adicional en cuanto a orquestación, monitoreo y gestión de datos compartidos.
+
+Otra opción es la muy conocida arquitectura cliente-servidor, ampliamente utilizada en aplicaciones web tradicionales. Aquí, el cliente (por ejemplo, un navegador) solicita servicios o datos al servidor, que se encarga del procesamiento y la respuesta. Esta arquitectura es adecuada para sistemas donde se requiere una clara separación entre la presentación (frontend) y la lógica de negocio (backend). Su implementación es sencilla y existe abundante soporte tecnológico, pero puede volverse limitada ante necesidades modernas como escalado horizontal o despliegue en múltiples entornos.
+
+También la arquitectura serverless (sin servidor) ofrece una alternativa moderna que se apoya en plataformas en la nube para ejecutar funciones bajo demanda. Esta opción es particularmente útil en aplicaciones event-driven, como notificaciones, procesamiento en tiempo real, o tareas automatizadas. Su principal ventaja es la escalabilidad automática y el pago por uso, pero depende fuertemente del proveedor de servicios y puede introducir restricciones técnicas según el entorno.
+
+Para elegir la arquitectura adecuada, es imprescindible analizar factores y criterios, como el tipo de aplicación (web, móvil, IoT, API), la cantidad de usuarios esperados, la frecuencia de cambios o actualizaciones, el presupuesto disponible y la experiencia técnica del equipo. Por ejemplo, una aplicación móvil con backend liviano puede funcionar bien con una arquitectura cliente-servidor o incluso serverless, mientras que un sistema bancario requerirá microservicios bien definidos, alta disponibilidad y mecanismos de tolerancia a fallos debido al entorno.
+
+Un ejemplo ilustrativo es el de Amazon, que inició como una aplicación monolítica pero migró gradualmente hacia una arquitectura de microservicios para soportar su crecimiento masivo. En cambio, una startup que lanza un MVP (producto mínimo viable) probablemente opte por una arquitectura monolítica simple, que pueda evolucionar conforme aumente la demanda.
+
+En conclusión, no existe una única arquitectura adecuada para todos los proyectos. La clave está en comprender el contexto y analizar los objetivos funcionales y no funcionales, y las capacidades técnicas del entorno. Una buena elección de arquitectura reduce riesgos, acelera el desarrollo y mejora la experiencia del usuario final.
+
+Un ejemplo claro de implementación exitosa de microservicios se da con el uso del framework \textit{Spring Boot}, ampliamente adoptado en el desarrollo de aplicaciones empresariales en Java. Spring Boot permite crear servicios independientes con rapidez, ofreciendo integración nativa con bibliotecas para seguridad, monitoreo, persistencia de datos y mensajería. En entornos productivos, suele complementarse con herramientas como Spring Cloud para gestión de configuración distribuida, descubrimiento de servicios, balanceo de carga y tolerancia a fallos. Su uso facilita la adopción del paradigma de microservicios, reduciendo el esfuerzo técnico necesario para construir sistemas robustos y escalables.
+
+\section*{Observaciones y comentarios}
+
+Al hacer una elección incorrecta de la arquitectura puede comprometer seriamente la escalabilidad, seguridad y mantenibilidad de una aplicación, especialmente cuando no se consideran los requisitos reales del proyecto. Aunque existen tendencias tecnológicas, cada caso debe analizarse por separado, evaluando no solo el tipo de aplicación sino también la experiencia del equipo y el entorno de ejecución. Integrar herramientas como Spring Boot o plataformas serverless puede simplificar decisiones, pero solo si se alinean con los objetivos del negocio. Por ello, es recomendable aplicar criterios técnicos y evitar decisiones basadas únicamente en modas o preferencias personales.
+
+\section*{Conclusiones}
+
+1. Una elección de la arquitectura debe basarse en el tipo de aplicación, los requerimientos funcionales y no funcionales del proyecto.\\
+2. Arquitecturas como monolítica, microservicios, cliente-servidor y serverless ofrecen ventajas distintas según el tamaño, propósito y objetivo del sistema.\\
+3. Spring Boot se consolida como una herramienta eficaz para adoptar microservicios de forma rápida y estructurada.\\
+4. No existe una arquitectura universal; cada proyecto requiere un análisis técnico específico y realista.\\
+5. Tomar decisiones informadas desde la etapa inicial evita reestructuraciones costosas y mejora la calidad del software final.
+
+\section*{Bibliografía}
+
+Fowler, M. (2020). \textit{Patterns of Enterprise Application Architecture}. Addison-Wesley.
+
+Spring. (2023). \textit{Spring Boot Reference Documentation}. \url{https://docs.spring.io/spring-boot/docs/current/reference/html/}
+
+IBM Cloud Education. (2022). \textit{Microservices architecture}.  \url{https://www.ibm.com/cloud/learn/microservices}
+
+Amazon Web Services. (2023). \textit{What is Serverless?}. \url{https://aws.amazon.com/serverless/}
+
+\end{document}
